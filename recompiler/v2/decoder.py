@@ -2204,8 +2204,11 @@ def _decode_function_uncached(rom: bytes, bank: int, start: int,
         # Not while this path holds a PHP the sibling will PLP (Super
         # Metroid QueueSfxN_MaxK -> QueueSfxN_Internal): split there, the
         # sibling pops a P it never pushed. Mirrors the native decoder.
+        # N64 pipeline: a FALL-THROUGH onto a sibling's entry too. Code reached from several declared entries was
+        # otherwise compiled into each of them (Star Fox Rev 2: 216k decoded instructions for 88k distinct; with
+        # this, 100k); a tail call into the sibling runs the same code once. Same conditions as the jump case.
         if (sibling_entry_pcs is not None
-                and edge_kind == 'jump'
+                and edge_kind in ('jump', 'fall')
                 and not getattr(graph, 'has_internal_stack_dispatch', False)
                 and not key.p_stack
                 and pc in sibling_entry_pcs):

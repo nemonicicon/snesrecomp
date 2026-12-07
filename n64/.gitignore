@@ -1,0 +1,17 @@
+# Nothing derived from a ROM is committed (README.md).
+*.z64
+*.n64
+*.v64
+*.dfs
+*.elf
+*.o
+*.d
+*.map
+*.bin
+*.wav
+build_pc*/
+build_n64*/
+filesystem/
+gen/
+autoplay_route.h
+__pycache__/

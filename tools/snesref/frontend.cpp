@@ -32,6 +32,7 @@
 #include <vector>
 #include <string>
 #include <map>
+#include <set>
 #include "libretro.h"
 
 // ---- portable dynamic-core loading + core function pointers ----
@@ -114,6 +115,114 @@ static size_t   (*p_dbg_ppuw_entry_size)(void);
 static size_t   (*p_dbg_ppuw_capacity)(void);
 static uint64_t (*p_dbg_ppuw_head)(void);
 static size_t   (*p_dbg_ppuw_read)(uint64_t, size_t, void*, uint64_t*);
+
+// ---- optional bsnes exports (the N64 pipeline's reference: bsnes v115 built with the snesref_bs_* exports, n64/docs/REFERENCE.md) ----
+// snesref_bs_set_event_hook: the core calls back between instructions on 1 WAI executed, 2 NMI taken, 3 VBlank
+// start, 4 IRQ taken. snesref_bs_trace: executed-address sets (0: 65816, one byte per 24-bit PC holding bit
+// E<<2|M<<1|X; 1: SPC700, 64 KiB; 2: Super FX, bank:address). CGRAM 512 bytes, OAM 544 bytes (accurate PPU).
+static unsigned (*p_bs_version)(void);
+static void     (*p_bs_set_event_hook)(void (*)(unsigned));
+static void     (*p_bs_trace_enable)(void);
+static const uint8_t* (*p_bs_trace)(unsigned, size_t*);
+static int      (*p_bs_cgram)(uint8_t*);
+static int      (*p_bs_oam)(uint8_t*);
+
+// SNESREF_HASH_LOG=path: one line per event, FNV-1a 32 as the native PC harness (native/pc_main.c --hash-log):
+//   H f=<NMIs taken so far> wram=.. vram=.. cgram=.. oam=.. v=<VBlanks> rf=<retro_run frames>   at each WAI executed
+//     (the native harness prints "H f=<frame> wram=.. vram=.." at the same game point: its main thread at WAI,
+//     before the frame's NMI)
+//   N n=<NMIs taken, this one included> v=.. wram=.. vram=..                                      at each NMI taken
+//   I v=..                                                                                         at each IRQ taken
+//   V v=<VBlanks, this one included> n=<NMIs so far> w=<WAIs so far>                              at each VBlank start
+// A VBlank with no WAI since the previous one is a frame the game's main loop overran (a lag frame).
+// The frame point of a game that spins instead of executing WAI: SNESREF_POLL_FILE lists the branches closing its
+// poll loops (24-bit PCs, hex, one a line: the recipe's wait_poll entries, tools/n64/poll_sites.py); the first one
+// the CPU executes after an interrupt is event 5, logged as an H line "at=poll" (the native runtime waits there).
+// N and I lines then carry spins=<poll-branch executions since the previous interrupt> (0: the game never reached a
+// poll site in between -- it overran the frame).
+static FILE*    g_hash_log;
+static uint32_t g_ev_nmi, g_ev_vbl, g_ev_wai, g_ev_irq, g_ev_frames;
+static uint32_t g_frame_for_log;
+static void     (*p_bs_poll_add)(unsigned);
+static unsigned (*p_bs_poll_spins_take)(void);
+static uint32_t fnv1a32(const uint8_t* p, size_t n) {
+    uint32_t h = 2166136261u;
+    for (size_t i = 0; i < n; i++) { h ^= p[i]; h *= 16777619u; }
+    return h;
+}
+static uint32_t mem_hash(unsigned id, size_t n) {
+    const uint8_t* p = (const uint8_t*)p_retro_get_memory_data(id);
+    return p ? fnv1a32(p, n) : 0;
+}
+// SNESREF_HASH_DUMP_LIST=file (frame-point indices, one a line) + SNESREF_HASH_DUMP_DIR=dir: at those frame points,
+// r%05u.wram.bin / .vram.bin / .cgram.bin / .oam.bin (tools/n64/compare_reference.py dumps).
+static std::set<uint32_t> g_dump_points;
+static std::string g_dump_dir;
+static void dump_point(uint32_t idx, const uint8_t* cg, bool have_cg, const uint8_t* oam, bool have_oam) {
+    struct { const char* name; const void* p; size_t n; } parts[4] = {
+        {"wram", p_retro_get_memory_data(RETRO_MEMORY_SYSTEM_RAM), 0x20000},
+        {"vram", p_retro_get_memory_data(RETRO_MEMORY_VIDEO_RAM), 0x10000},
+        {"cgram", have_cg ? cg : nullptr, 512}, {"oam", have_oam ? oam : nullptr, 544}};
+    for (auto& pt : parts) {
+        if (!pt.p) continue;
+        char path[1024];
+        snprintf(path, sizeof path, "%s/r%05u.%s.bin", g_dump_dir.c_str(), idx, pt.name);
+        FILE* f = fopen(path, "wb");
+        if (f) { fwrite(pt.p, 1, pt.n, f); fclose(f); }
+    }
+}
+static void bs_event(unsigned kind) {
+    if (!g_hash_log) return;
+    switch (kind) {
+    case 1: case 5: {
+        if (kind == 1) g_ev_wai++;
+        uint8_t cg[512], oam[544];
+        bool have_cg = p_bs_cgram && p_bs_cgram(cg), have_oam = p_bs_oam && p_bs_oam(oam);
+        uint32_t hc = have_cg ? fnv1a32(cg, sizeof cg) : 0;
+        uint32_t ho = have_oam ? fnv1a32(oam, sizeof oam) : 0;
+        if (!g_dump_points.empty() && g_dump_points.count(g_ev_frames)) dump_point(g_ev_frames, cg, have_cg, oam, have_oam);
+        // f: frame points before this one -- the native harness's frame number at its own k-th frame point
+        fprintf(g_hash_log, "H f=%u wram=%08x vram=%08x cgram=%08x oam=%08x v=%u n=%u i=%u rf=%u at=%s\n", g_ev_frames,
+                mem_hash(RETRO_MEMORY_SYSTEM_RAM, 0x20000), mem_hash(RETRO_MEMORY_VIDEO_RAM, 0x10000), hc, ho,
+                g_ev_vbl, g_ev_nmi, g_ev_irq, g_frame_for_log, kind == 1 ? "wai" : "poll");
+        g_ev_frames++;
+        break; }
+    case 2:
+        g_ev_nmi++;
+        fprintf(g_hash_log, "N n=%u v=%u spins=%u wram=%08x vram=%08x\n", g_ev_nmi, g_ev_vbl,
+                p_bs_poll_spins_take ? p_bs_poll_spins_take() : 0,
+                mem_hash(RETRO_MEMORY_SYSTEM_RAM, 0x20000), mem_hash(RETRO_MEMORY_VIDEO_RAM, 0x10000));
+        break;
+    case 3:
+        g_ev_vbl++;
+        fprintf(g_hash_log, "V v=%u n=%u i=%u w=%u f=%u\n", g_ev_vbl, g_ev_nmi, g_ev_irq, g_ev_wai, g_ev_frames);
+        break;
+    case 4:
+        g_ev_irq++;
+        fprintf(g_hash_log, "I i=%u v=%u spins=%u\n", g_ev_irq, g_ev_vbl,
+                p_bs_poll_spins_take ? p_bs_poll_spins_take() : 0);
+        break;
+    }
+}
+// SNESREF_EXEC_TRACE=prefix: at exit, <prefix>.cpu.txt ("pc24 mask", hex, one line per 65816 instruction start),
+// <prefix>.smp.txt (SPC700 addresses), <prefix>.gsu.txt (Super FX bank:address) -- what the run executed.
+static void write_exec_traces(const char* prefix) {
+    static const char* names[3] = {"cpu", "smp", "gsu"};
+    for (unsigned w = 0; w < 3; w++) {
+        size_t n = 0;
+        const uint8_t* t = p_bs_trace ? p_bs_trace(w, &n) : nullptr;
+        if (!t) continue;
+        char path[1024];
+        snprintf(path, sizeof path, "%s.%s.txt", prefix, names[w]);
+        FILE* f = fopen(path, "w");
+        if (!f) { fprintf(stderr, "cannot write %s\n", path); continue; }
+        size_t lines = 0;
+        for (size_t a = 0; a < n; a++)
+            if (t[a]) { fprintf(f, w == 1 ? "%04zx %02x\n" : "%06zx %02x\n", a, t[a]); lines++; }
+        fclose(f);
+        printf("exec trace %s: %zu addresses -> %s\n", names[w], lines, path);
+    }
+}
 
 template<class T> static void bind_opt(T& fn, const char* name) {
     fn = reinterpret_cast<T>(core_symbol(g_core, name));
@@ -1066,6 +1175,13 @@ static bool load_script(const char* path) {
             for (const char* p = tok[1]; *p; p++)
                 if (*p == '/' || *p == '\\' || *p == ':') bad = true;
             if (!bad) e.text = std::string("dump ") + tok[1];
+        } else if (!strcmp(cmd, "shot")) {
+            // the native PC harness's picture command (native/pc_main.c: zero frames): a dump here, same timing
+            e.op = SC_DUMP;
+            const char* t = nt >= 2 ? tok[1] : "shot";
+            for (const char* p = t; *p; p++)
+                if (*p == '/' || *p == '\\' || *p == ':') bad = true;
+            e.text = std::string("dump ") + t;
         } else if (!strcmp(cmd, "quit")) {
             e.op = SC_QUIT;
         } else {
@@ -1274,6 +1390,15 @@ int main(int argc, char** argv) {
     bind_opt(p_dbg_ppuw_capacity,"snesref_dbg_ppuw_capacity");
     bind_opt(p_dbg_ppuw_head,"snesref_dbg_ppuw_head");
     bind_opt(p_dbg_ppuw_read,"snesref_dbg_ppuw_read");
+    bind_opt(p_bs_version,"snesref_bs_version");
+    bind_opt(p_bs_set_event_hook,"snesref_bs_set_event_hook");
+    bind_opt(p_bs_trace_enable,"snesref_bs_trace_enable");
+    bind_opt(p_bs_trace,"snesref_bs_trace");
+    bind_opt(p_bs_cgram,"snesref_bs_cgram");
+    bind_opt(p_bs_oam,"snesref_bs_oam");
+    bind_opt(p_bs_poll_add,"snesref_bs_poll_add");
+    bind_opt(p_bs_poll_spins_take,"snesref_bs_poll_spins_take");
+    if (p_bs_version) printf("bsnes reference exports: v%u\n", p_bs_version());
     if (p_dbg_version)
         printf("snesref debug exports: v%u, ppuw ring %zu entries\n", p_dbg_version(),
                p_dbg_ppuw_capacity ? p_dbg_ppuw_capacity() : (size_t)0);
@@ -1358,6 +1483,42 @@ int main(int argc, char** argv) {
     printf("     States: Fn=LOAD slot n, Shift+Fn=SAVE slot n (1-9) | Backspace=clear trace | Esc=quit\n");
     fflush(stdout);
 
+    { const char* hl = getenv("SNESREF_HASH_LOG");
+      if (hl && hl[0]) {
+          if (!p_bs_set_event_hook) { fprintf(stderr, "SNESREF_HASH_LOG needs the bsnes reference core's exports\n"); return 7; }
+          g_hash_log = fopen(hl, "w");
+          if (!g_hash_log) { fprintf(stderr, "cannot write %s\n", hl); return 7; }
+          p_bs_set_event_hook(bs_event);
+      } }
+    { const char* dl = getenv("SNESREF_HASH_DUMP_LIST");
+      const char* dd = getenv("SNESREF_HASH_DUMP_DIR");
+      if (dl && dl[0]) {
+          FILE* f = fopen(dl, "r");
+          if (!f || !dd || !dd[0]) { fprintf(stderr, "SNESREF_HASH_DUMP_LIST needs a readable list and SNESREF_HASH_DUMP_DIR\n"); return 7; }
+          unsigned v;
+          while (fscanf(f, "%u", &v) == 1) g_dump_points.insert(v);
+          fclose(f);
+          g_dump_dir = dd;
+          printf("frame-point dumps: %zu into %s\n", g_dump_points.size(), dd);
+      } }
+    { const char* pf = getenv("SNESREF_POLL_FILE");
+      if (pf && pf[0]) {
+          if (!p_bs_poll_add) { fprintf(stderr, "SNESREF_POLL_FILE needs the bsnes reference core's exports\n"); return 7; }
+          FILE* f = fopen(pf, "r");
+          if (!f) { fprintf(stderr, "cannot read %s\n", pf); return 7; }
+          unsigned pc, n = 0;
+          char line[128];
+          while (fgets(line, sizeof line, f))
+              if (line[0] != '#' && sscanf(line, "%x", &pc) == 1) { p_bs_poll_add(pc); n++; }
+          fclose(f);
+          printf("poll sites: %u from %s\n", n, pf);
+      } }
+    const char* exec_trace = getenv("SNESREF_EXEC_TRACE");
+    if (exec_trace && exec_trace[0]) {
+        if (!p_bs_trace_enable) { fprintf(stderr, "SNESREF_EXEC_TRACE needs the bsnes reference core's exports\n"); return 7; }
+        p_bs_trace_enable();
+    }
+
     bool running=true;
     Uint64 freq=SDL_GetPerformanceFrequency(), prev=SDL_GetPerformanceCounter();
     const double target = (double)freq / 60.098;
@@ -1390,6 +1551,7 @@ int main(int argc, char** argv) {
         }
         update_scripted_input();
         if (p_dbg_set_frame) p_dbg_set_frame(g_frame + 1);   // journal tag = this run's frame number
+        g_frame_for_log = g_frame + 1;
         p_retro_run();
         g_frame++;
         trace_tick();
@@ -1418,6 +1580,8 @@ int main(int argc, char** argv) {
         }
     }
     if (g_log) fflush(g_log);
+    if (g_hash_log) { if (p_bs_set_event_hook) p_bs_set_event_hook(nullptr); fclose(g_hash_log); g_hash_log = nullptr; }
+    if (exec_trace && exec_trace[0]) write_exec_traces(exec_trace);
     if (!dump_system_ram()) {
         fprintf(stderr, "unable to write SNESREF_WRAM_DUMP\n");
     }

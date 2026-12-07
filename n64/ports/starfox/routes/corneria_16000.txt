@@ -1,0 +1,999 @@
+wait 740
+press start 4
+wait 255
+press start 4
+wait 415
+press start 4
+wait 525
+press start 4
+wait 95
+press down 4
+wait 95
+press b 4
+wait 95
+press a 4
+wait 245
+press start 4
+wait 145
+press a 4
+wait 145
+press b 4
+wait 195
+press start 4
+wait 515
+press start 4
+wait 95
+press a 4
+wait 150
+press start 12
+wait 150
+press start 12
+wait 150
+press start 12
+wait 150
+press start 12
+wait 150
+press start 12
+wait 150
+press start 12
+wait 900
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30
+press y 6
+wait 10
+press left+y 20
+wait 10
+press b 6
+wait 10
+press right+y 20
+wait 10
+press up+y 15
+press down+b 15
+press a 4
+wait 20
+press start 4
+wait 30
+press start 4
+wait 30

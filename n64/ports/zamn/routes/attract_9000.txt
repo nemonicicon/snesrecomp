@@ -1,0 +1,32 @@
+# Attract route: power-on, no input, state dumps every 600 frames to 9000. Same file drives snesref.
+wait 600
+dump f00600
+wait 600
+dump f01200
+wait 600
+dump f01800
+wait 600
+dump f02400
+wait 600
+dump f03000
+wait 600
+dump f03600
+wait 600
+dump f04200
+wait 600
+dump f04800
+wait 600
+dump f05400
+wait 600
+dump f06000
+wait 600
+dump f06600
+wait 600
+dump f07200
+wait 600
+dump f07800
+wait 600
+dump f08400
+wait 600
+dump f09000
+quit

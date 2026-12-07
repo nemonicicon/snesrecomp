@@ -1,0 +1,75 @@
+# Test route (not the game's own play): route 2 with the level number $1E7C held at 2 from the player-select
+# confirm through the level card and load, so the second level loads through $82:C299 / $82:D0CB (the 12-05 20:25
+# console STOP). Pictures every few seconds in the level.
+wait 300
+shot p0300
+press start 4
+wait 150
+shot p0455
+press start 4
+wait 150
+shot p0610
+press start 4
+wait 150
+shot p0765
+press start 4
+wait 200
+shot p0970
+press start 4
+wait 300
+shot p1275
+press right 60
+shot p1336
+press down 60
+shot p1397
+press left+b 60
+shot p1458
+press up+b 90
+shot p1549
+wait 300
+shot p1850
+press start 4
+wait 120
+shot p1977
+poke 1e7c 2 450
+press start 4
+wait 300
+shot p2402
+press right+y 50
+press down+y 73
+press left+y 96
+press up+y 59
+press right+down+y 82
+press left+up+y 105
+shot m05
+press right+up+y 68
+press left+down+y 91
+press right+y 54
+press down+y 77
+press left+y 100
+press up+y 63
+shot m11
+press right+down+y 86
+press left+up+y 109
+press right+up+y 72
+press left+down+y 95
+press right+y 58
+press down+y 81
+shot m17
+press left+y 104
+press up+y 67
+press right+down+y 90
+press left+up+y 53
+press right+up+y 76
+press left+down+y 99
+shot m23
+wait 60
+shot end
+wait 600
+shot l2_a
+press right+y 120
+shot l2_b
+press down+y 120
+shot l2_c
+wait 300
+shot l2_d
